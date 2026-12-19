@@ -17,7 +17,7 @@ pipx install EchoVault-CLI      # or: pip install EchoVault-CLI
 echovault
 ```
 
-Or build from source: `cargo install --git https://github.com/ACS-lessgo/EchoVault-CLI`. On Linux a source build needs the ALSA headers (`libasound2-dev` on Debian/Ubuntu, `alsa-lib-devel` on Fedora). Prebuilt wheels and binaries are attached to each GitHub release.
+Or build from source: `cargo install --git https://github.com/EchoVaultHQ/EchoVault-CLI`. On Linux a source build needs the ALSA headers (`libasound2-dev` on Debian/Ubuntu, `alsa-lib-devel` on Fedora). Prebuilt wheels and binaries are attached to each GitHub release.
 
 ## Keys
 
@@ -178,7 +178,7 @@ cargo test
 1. **Prerequisites:** [Rust](https://rustup.rs) (stable), ALSA headers on Linux (`sudo apt install libasound2-dev` or `sudo dnf install alsa-lib-devel`), and a library: run the EchoVault desktop app once and add a music folder so `~/.config/EchoVault/sonicbox.db` exists.
 2. **Run it:**
    ```console
-   git clone https://github.com/ACS-lessgo/EchoVault-CLI.git
+   git clone https://github.com/EchoVaultHQ/EchoVault-CLI.git
    cd EchoVault-CLI
    cargo run            # debug build, quick to compile
    cargo run --release  # optimized build, use for judging smoothness
@@ -207,7 +207,7 @@ Releases are automated (`.github/workflows/release.yml`). The PyPI package ships
 3. The workflow checks the tag equals the `Cargo.toml` version, builds wheels (Linux x86_64/aarch64, macOS arm64/Intel, Windows) plus an sdist, uploads them to [PyPI](https://pypi.org/project/EchoVault-CLI/), and creates a GitHub release with the files and generated notes.
 
 One-time setup:
-- PyPI: project **EchoVault-CLI** -> Settings -> Publishing -> add a trusted publisher: owner `ACS-lessgo`, repo `EchoVault-CLI`, workflow `release.yml`, environment `pypi`.
+- PyPI: project **EchoVault-CLI** -> Settings -> Publishing -> add a trusted publisher: owner `EchoVaultHQ`, repo `EchoVault-CLI`, workflow `release.yml`, environment `pypi`.
 - GitHub: repo Settings -> Environments -> create `pypi` (optionally require your approval before publishing).
 
 CI (`ci.yml`) runs tests and a release build on Linux, macOS and Windows for every push to `main` and every PR. A failed publish can be re-run safely; already-uploaded files are skipped. PyPI never accepts the same version twice, so a fix needs a new version.
