@@ -155,7 +155,7 @@ Terminal port of the desktop app's "Hi-Fi Listening Room": black canvas, hairlin
    bump Cargo.toml version ──▶ git tag vX.Y.Z ──▶ push tag
                                          │
                                          ▼
-                                  release.yml
+                                  publish.yml
         verify-version (tag == Cargo.toml) ─▶ wheels (5 targets) + sdist
                                          │
                          ┌───────────────┴───────────────┐
@@ -200,15 +200,13 @@ cargo test
 
 ## Releases
 
-Releases are automated (`.github/workflows/release.yml`). The PyPI package ships the compiled binary, so `pip install EchoVault-CLI` (or `pipx install EchoVault-CLI`) gives users the `echovault` command with no Rust toolchain.
+Releases are automated (`.github/workflows/publish.yml`). The PyPI package ships the compiled binary, so `pip install EchoVault-CLI` (or `pipx install EchoVault-CLI`) gives users the `echovault` command with no Rust toolchain.
 
 1. Bump `version` in `Cargo.toml` and commit: `git commit -am "Bump version to X.Y.Z"` then `git push`.
 2. Tag and push: `git tag vX.Y.Z && git push origin vX.Y.Z`.
 3. The workflow checks the tag equals the `Cargo.toml` version, builds wheels (Linux x86_64/aarch64, macOS arm64/Intel, Windows) plus an sdist, uploads them to [PyPI](https://pypi.org/project/EchoVault-CLI/), and creates a GitHub release with the files and generated notes.
 
-One-time setup:
-- PyPI: project **EchoVault-CLI** -> Settings -> Publishing -> add a trusted publisher: owner `EchoVaultHQ`, repo `EchoVault-CLI`, workflow `release.yml`, environment `pypi`.
-- GitHub: repo Settings -> Environments -> create `pypi` (optionally require your approval before publishing).
+Publishing uses PyPI trusted publishing (no token stored). The trusted publisher on the PyPI project must point at owner `EchoVaultHQ`, repo `EchoVault-CLI`, workflow `publish.yml` (environment left blank). Update it under the project's Settings -> Publishing if the repo or workflow file is ever renamed.
 
 CI (`ci.yml`) runs tests and a release build on Linux, macOS and Windows for every push to `main` and every PR. A failed publish can be re-run safely; already-uploaded files are skipped. PyPI never accepts the same version twice, so a fix needs a new version.
 

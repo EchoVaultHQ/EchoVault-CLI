@@ -1,4 +1,4 @@
-name: Release
+name: Publish
 
 # Push a tag like v0.2.1 (must equal the version in Cargo.toml) to publish to
 # PyPI (pip install EchoVault-CLI) and attach binaries to a GitHub release.
@@ -63,7 +63,6 @@ jobs:
   pypi:
     needs: [wheels, sdist]
     runs-on: ubuntu-latest
-    environment: pypi          # create this environment in repo Settings -> Environments
     permissions:
       id-token: write          # PyPI Trusted Publishing, no API token stored
     steps:
