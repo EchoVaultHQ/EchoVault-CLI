@@ -1,0 +1,23 @@
+[package]
+name = "echovault-cli"
+version = "0.2.0"
+edition = "2021"
+description = "Terminal player for your EchoVault library"
+license = "MIT"
+[[bin]]
+name = "echovault"
+path = "src/main.rs"
+
+[dependencies]
+ratatui = "0.30"
+crossterm = "0.29"
+rodio = { version = "0.23", default-features = false, features = ["playback", "symphonia-all"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+dirs = "7"
+anyhow = "1"
+unicode-width = "0.2"
+
+[profile.release]
+lto = true
+strip = true
