@@ -2,6 +2,13 @@
 
 Each `## X.Y.Z` section becomes the GitHub release notes for tag `vX.Y.Z`.
 
+## 0.2.2
+
+### Fixes
+- `pip install --user EchoVault-CLI` on Linux produced an `echovault` command that crashed with `FileNotFoundError`. The wheel now installs the plain binary directly, so pip, pip `--user`, pipx and venv installs all work.
+- Linux now relies on the system ALSA library (`libasound.so.2`), present on any desktop with audio. On minimal systems install `alsa-lib` (Fedora) or `libasound2` (Debian/Ubuntu).
+- If you installed 0.2.1: run `pip install --user --upgrade EchoVault-CLI` (or `pipx upgrade EchoVault-CLI`).
+
 ## 0.2.1
 
 A ground-up rewrite: EchoVault CLI is now a single native binary written in Rust, redesigned to match the EchoVault desktop app's "Hi-Fi Listening Room" look.

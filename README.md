@@ -17,6 +17,8 @@ pipx install EchoVault-CLI      # or: pip install EchoVault-CLI
 echovault
 ```
 
+On Linux the prebuilt binary needs the system ALSA runtime (`libasound.so.2`; `alsa-lib` on Fedora, `libasound2` on Debian/Ubuntu), already present on most desktops. Upgrade with `pip install --user --upgrade EchoVault-CLI` or `pipx upgrade EchoVault-CLI`.
+
 Or build from source: `cargo install --git https://github.com/EchoVaultHQ/EchoVault-CLI`. On Linux a source build needs the ALSA headers (`libasound2-dev` on Debian/Ubuntu, `alsa-lib-devel` on Fedora). Prebuilt wheels and binaries are attached to each GitHub release.
 
 ## Keys

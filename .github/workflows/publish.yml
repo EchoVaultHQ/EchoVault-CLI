@@ -36,7 +36,9 @@ jobs:
       - uses: PyO3/maturin-action@v1
         with:
           target: ${{ matrix.target }}
-          args: --release --out dist
+          # --auditwheel skip: don't bundle libasound or add a Python launcher script.
+          # The launcher breaks `pip install --user`; users need the system ALSA lib (libasound.so.2).
+          args: --release --out dist --auditwheel skip
           manylinux: 2_28
           # ALSA headers for audio output on Linux (inside the manylinux container)
           before-script-linux: |
