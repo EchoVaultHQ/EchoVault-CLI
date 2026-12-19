@@ -18,8 +18,8 @@ classifiers = [
 ]
 
 [project.urls]
-Source = "https://github.com/EchoVaultHQ/EchoVault-CLI"
-Issues = "https://github.com/EchoVaultHQ/EchoVault-CLI/issues"
+Source = "https://github.com/ACS-lessgo/EchoVault-CLI"
+Issues = "https://github.com/ACS-lessgo/EchoVault-CLI/issues"
 
 [tool.maturin]
 bindings = "bin"       # ships the compiled `echovault` binary; the version comes from Cargo.toml
