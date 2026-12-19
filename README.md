@@ -202,9 +202,9 @@ cargo test
 
 Releases are automated (`.github/workflows/publish.yml`). The PyPI package ships the compiled binary, so `pip install EchoVault-CLI` (or `pipx install EchoVault-CLI`) gives users the `echovault` command with no Rust toolchain.
 
-1. Bump `version` in `Cargo.toml` and commit: `git commit -am "Bump version to X.Y.Z"` then `git push`.
+1. Add a `## X.Y.Z` section to `CHANGELOG.md` (it becomes the release notes), bump `version` in `Cargo.toml`, and commit: `git commit -am "Bump version to X.Y.Z"` then `git push`.
 2. Tag and push: `git tag vX.Y.Z && git push origin vX.Y.Z`.
-3. The workflow checks the tag equals the `Cargo.toml` version, builds wheels (Linux x86_64/aarch64, macOS arm64/Intel, Windows) plus an sdist, uploads them to [PyPI](https://pypi.org/project/EchoVault-CLI/), and creates a GitHub release with the files and generated notes.
+3. The workflow checks the tag equals the `Cargo.toml` version, builds wheels (Linux x86_64/aarch64, macOS arm64/Intel, Windows) plus an sdist, uploads them to [PyPI](https://pypi.org/project/EchoVault-CLI/), and creates a GitHub release with the files and the changelog section as notes.
 
 Publishing uses PyPI trusted publishing (no token stored). The trusted publisher on the PyPI project must point at owner `EchoVaultHQ`, repo `EchoVault-CLI`, workflow `publish.yml` (environment left blank). Update it under the project's Settings -> Publishing if the repo or workflow file is ever renamed.
 
