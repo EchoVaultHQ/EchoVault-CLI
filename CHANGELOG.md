@@ -2,7 +2,7 @@
 
 Each `## X.Y.Z` section becomes the GitHub release notes for tag `vX.Y.Z`.
 
-## 0.2.0
+## 0.2.1
 
 A ground-up rewrite: EchoVault CLI is now a single native binary written in Rust, redesigned to match the EchoVault desktop app's "Hi-Fi Listening Room" look.
 
